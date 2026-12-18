@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台南美食探索 | Tainan Food Guide</title>
+
+    <style>
+        /* ===== 基本設定 ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: #F4DCA8;
+            color: #392C25;
+            line-height: 1.8;
+        }
+
+        /* ===== 頂部導覽列 ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background-color: #9F302F;
+            border-bottom: 3px solid #F36B1C;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: linear-gradient(
+                135deg,
+                #F36B1C,
+                #F4DCA8
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            font-weight: bold;
+            color: #9F302F;
+        }
+
+        .logo-text h3 {
+            margin: 0;
+            font-size: 17px;
+            color: white;
+        }
+
+        .logo-text p {
+            margin: 0;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #F4DCA8;
+        }
+
+        /* ===== 導覽選單 ===== */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #F4DCA8;
+        }
+
+        .nav-button {
+            padding: 9px 18px;
+            border: 1px solid #F4DCA8;
+            border-radius: 30px;
+            background-color: #F36B1C;
+            color: white;
+        }
+
+        .nav-button:hover {
+            background-color: #233F8B;
+            color: white;
+        }
+
+        /* ===== 主要內容 ===== */
+        main {
+            width: 94%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .intro {
+            padding: 65px 0 30px;
+        }
+
+        .small-title {
+            color: #233F8B;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .intro h1 {
+            font-size: clamp(30px, 4vw, 46px);
+            margin: 15px 0;
+            line-height: 1.4;
+            color: #9F302F;
+        }
+
+        .intro p {
+            color: #654C3D;
+            font-size: 16px;
+        }
+
+        /* ===== 台南介紹 ===== */
+        .about-card {
+            background: linear-gradient(
+                135deg,
+                #FFFDF7,
+                #FFF0D8
+            );
+            border: 1px solid #DDBE8E;
+            border-left: 6px solid #9F302F;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0 60px;
+        }
+
+        .about-card h2 {
+            margin-top: 10px;
+            font-size: 26px;
+            color: #9F302F;
+        }
+
+        .about-card p {
+            color: #654C3D;
+            line-height: 2;
+        }
+
+        /* ===== 美食推薦標題 ===== */
+        #foods h1 {
+            color: #9F302F;
+            font-size: clamp(26px, 3vw, 36px);
+        }
+
+        .section-description {
+            color: #654C3D;
+        }
+
+        /* ===== 美食卡片排列 ===== */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 35px 0 70px;
+        }
+
+        /* ===== 美食卡片 ===== */
+        .food-card {
+            background: linear-gradient(
+                145deg,
+                #FFFDF7,
+                #FFF3DF
+            );
+            border: 1px solid #DDBE8E;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card::before {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            top: -80px;
+            right: -60px;
+            background: #F36B1C;
+            filter: blur(65px);
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            border-color: #F36B1C;
+            box-shadow: 0 12px 35px #9F302F30;
+        }
+
+        /* ===== 卡片圖示 ===== */
+        .food-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background-color: #F4DCA8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        /* ===== 英文分類 ===== */
+        .category {
+            color: #233F8B;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* ===== 美食名稱 ===== */
+        .food-card h2 {
+            font-size: 23px;
+            margin: 5px 0 15px;
+            color: #9F302F;
+        }
+
+        /* ===== 美食圖片 ===== */
+        .food-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background-color: #F4DCA8;
+            transition: 0.3s;
+        }
+
+        .food-card img:hover {
+            transform: scale(1.02);
+        }
+
+        /* ===== 美食介紹 ===== */
+        .description {
+            color: #654C3D;
+            font-size: 14px;
+            line-height: 1.9;
+            flex-grow: 1;
+        }
+
+        /* ===== 店家資訊 ===== */
+        .food-info {
+            border-top: 1px solid #E7D2B5;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #654C3D;
+        }
+
+        .food-info p {
+            margin: 8px 0;
+        }
+
+        .food-info strong {
+            color: #9F302F;
+        }
+
+        /* ===== 按鈕排列 ===== */
+        .card-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* 地圖按鈕 */
+        .btn-map {
+            background: linear-gradient(
+                135deg,
+                #F36B1C,
+                #D95416
+            );
+            color: white;
+        }
+
+        /* 食記按鈕 */
+        .btn-blog {
+            border: 1px solid #233F8B;
+            color: #233F8B;
+            background-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        .btn-blog:hover {
+            background-color: #233F8B;
+            color: white;
+        }
+
+        /* ===== 參考資料 ===== */
+        .references {
+            padding: 25px 0 60px;
+        }
+
+        .references h2 {
+            font-size: 25px;
+            color: #9F302F;
+        }
+
+        .references a {
+            color: #233F8B;
+            text-decoration: none;
+            margin-right: 25px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .references a:hover {
+            color: #F36B1C;
+            text-decoration: underline;
+        }
+
+        /* ===== 頁尾 ===== */
+        footer {
+            background-color: #9F302F;
+            border-top: 4px solid #F36B1C;
+            text-align: center;
+            padding: 25px;
+            color: white;
+            font-size: 13px;
+        }
+
+        /* ===== 平板版 ===== */
+        @media (max-width: 950px) {
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* ===== 手機版 ===== */
+        @media (max-width: 600px) {
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro {
+                padding-top: 40px;
+            }
+
+            .food-card {
+                padding: 20px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .about-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== 頂部導覽列 ===== -->
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">T</div>
+
+        <div class="logo-text">
+            <h3>台南美食探索</h3>
+            <p>TAINAN FOOD GUIDE</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#about">關於台南</a>
+        <a href="#foods">美食推薦</a>
+        <a href="#references">參考資料</a>
+        <a class="nav-button" href="#foods">
+            探索美食 ↗
+        </a>
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- ===== 網站主標題 ===== -->
+    <section class="intro">
+
+        <div class="small-title">
+            01 / TAINAN FOOD GUIDE
+        </div>
+
+        <h1>探索台南美食，發現府城好味道</h1>
+
+        <p>
+            從經典牛肉湯到傳統擔仔麵，
+            一起走訪台南人氣美食，
+            品嚐在地特色料理。
+        </p>
+
+    </section>
+
+    <!-- ===== 台南介紹 ===== -->
+    <section class="about-card" id="about">
+
+        <div class="small-title">
+            ABOUT TAINAN
+        </div>
+
+        <h2>台南美食介紹</h2>
+
+        <p>
+            台南是台灣著名的美食城市，
+            擁有豐富的傳統小吃文化。
+            從鮮嫩的溫體牛肉湯、
+            香氣濃郁的擔仔麵，
+            到新鮮的虱目魚料理，
+            每一道料理都有屬於自己的特色。
+
+            這次精選四間台南知名店家，
+            帶你認識它們的特色、
+            推薦餐點及位置。
+        </p>
+
+    </section>
+
+    <!-- ===== 美食推薦 ===== -->
+    <section id="foods">
+
+        <div class="small-title">
+            02 / FOOD COLLECTION
+        </div>
+
+        <h1>四大人氣美食，品嚐台南經典</h1>
+
+        <p class="section-description">
+            精選台南必吃料理，
+            從傳統小吃開始探索。
+        </p>
+
+        <div class="food-grid">
+
+            <!-- ===== 文章牛肉湯 ===== -->
+            <article class="food-card" id="food1">
+
+                <div class="food-icon">🥩</div>
+
+                <div class="category">
+                    BEEF SOUP
+                </div>
+
+                <h2>文章牛肉湯</h2>
+
+                <a href="https://sealpha.pixnet.net/blog/posts/41948068"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img
+                        src="https://pimg.1px.tw/sealpha/1542075771-1977694405.jpg"
+                        alt="文章牛肉湯">
+                </a>
+
+                <p class="description">
+                    文章牛肉湯位於台南安平區，
+                    是不少遊客來到台南會安排的美食店家。
+
+                    店家使用新鮮溫體牛肉，
+                    搭配熱騰騰的湯頭，
+                    牛肉口感鮮嫩，
+                    湯頭鮮甜，
+                    也很適合搭配肉燥飯一起享用。
+                </p>
+
+                <div class="food-info">
+
+                    <p>
+                        <strong>📍 地址：</strong>
+                        台南市安平區安平路590號
+                    </p>
+
+                    <p>
+                        <strong>🍴 推薦餐點：</strong>
+                        牛肉湯、牛雜湯
+                    </p>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a class="btn btn-map"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=文章牛肉湯台南"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        查看地圖 ↗
+                    </a>
+
+                    <a class="btn btn-blog"
+                       href="https://sealpha.pixnet.net/blog/posts/41948068"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        美食食記
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- ===== 小公園擔仔麵 ===== -->
+            <article class="food-card" id="food2">
+
+                <div class="food-icon">🍜</div>
+
+                <div class="category">
+                    TRADITIONAL NOODLES
+                </div>
+
+                <h2>小公園擔仔麵</h2>
+
+                <a href="https://supertaste.tvbs.com.tw/food/353235"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img
+                        src="擔仔麵.jpg"
+                        alt="小公園擔仔麵">
+                </a>
+
+                <p class="description">
+                    小公園擔仔麵位於台南中西區，
+                    是一間開業多年的傳統小吃店。
+
+                    招牌擔仔意麵有著鮮美的蝦味湯頭，
+                    搭配香氣十足的肉燥及其他配料，
+                    呈現經典的台南小吃風味。
+                </p>
+
+                <div class="food-info">
+
+                    <p>
+                        <strong>📍 地址：</strong>
+                        台南市中西區西門路二段321號
+                    </p>
+
+                    <p>
+                        <strong>🍴 推薦餐點：</strong>
+                        擔仔意麵、滷蛋
+                    </p>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a class="btn btn-map"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=小公園擔仔麵台南"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        查看地圖 ↗
+                    </a>
+
+                    <a class="btn btn-blog"
+                       href="https://supertaste.tvbs.com.tw/food/353235"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        美食食記
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- ===== 王氏魚皮 ===== -->
+            <article class="food-card" id="food3">
+
+                <div class="food-icon">🐟</div>
+
+                <div class="category">
+                    SEAFOOD CUISINE
+                </div>
+
+                <h2>王氏魚皮</h2>
+
+                <a href="https://after-sleep.com/wang-shih-fish-skin-dishes/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img
+                        src="https://imgur.com/f1A8d45.jpg"
+                        alt="王氏魚皮">
+                </a>
+
+                <p class="description">
+                    王氏魚皮位於台南安平區，
+                    是一間以虱目魚料理聞名的店家。
+
+                    店內提供魚皮湯、魚肚湯、
+                    魚丸湯等多種料理。
+
+                    虱目魚是台南很有代表性的食材，
+                    喜歡海鮮料理的人可以來這裡試試看。
+                </p>
+
+                <div class="food-info">
+
+                    <p>
+                        <strong>📍 地址：</strong>
+                        台南市安平區安平路612號
+                    </p>
+
+                    <p>
+                        <strong>🍴 推薦餐點：</strong>
+                        魚皮湯、魚肚湯
+                    </p>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a class="btn btn-map"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=王氏魚皮台南"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        查看地圖 ↗
+                    </a>
+
+                    <a class="btn btn-blog"
+                       href="https://after-sleep.com/wang-shih-fish-skin-dishes/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        美食食記
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- ===== 六千牛肉湯 ===== -->
+            <article class="food-card" id="food4">
+
+                <div class="food-icon">🍲</div>
+
+                <div class="category">
+                    LOCAL SPECIALTY
+                </div>
+
+                <h2>六千牛肉湯</h2>
+
+                <a href="https://www.daisyyohoho.com/6thousands/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img
+                        src="https://www.daisyyohoho.com/wp-content/uploads/2021/09/P1010840.jpg"
+                        alt="六千牛肉湯">
+                </a>
+
+                <p class="description">
+                    六千牛肉湯位於台南中西區，
+                    是台南相當知名的牛肉湯店。
+
+                    店家以新鮮牛肉搭配熱湯聞名，
+                    牛髓湯也是許多饕客推薦的餐點。
+
+                    由於店家人氣很高，
+                    建議清晨前往，
+                    熱門品項可能提早售完。
+                </p>
+
+                <div class="food-info">
+
+                    <p>
+                        <strong>📍 地址：</strong>
+                        台南市中西區海安路一段63號
+                    </p>
+
+                    <p>
+                        <strong>🍴 推薦餐點：</strong>
+                        牛肉湯、牛髓湯、牛腩湯
+                    </p>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a class="btn btn-map"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=六千牛肉湯台南"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        查看地圖 ↗
+                    </a>
+
+                    <a class="btn btn-blog"
+                       href="https://www.daisyyohoho.com/6thousands/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        美食食記
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ===== 參考資料 ===== -->
+    <section class="references" id="references">
+
+        <div class="small-title">
+            03 / REFERENCES
+        </div>
+
+        <h2>參考資料與延伸閱讀</h2>
+
+        <a href="https://www.twtainan.net/"
+           target="_blank"
+           rel="noopener noreferrer">
+            台南旅遊網 ↗
+        </a>
+
+        <a href="https://www.walkerland.com.tw/"
+           target="_blank"
+           rel="noopener noreferrer">
+            窩客島美食部落格 ↗
+        </a>
+
+        <a href="https://supertaste.tvbs.com.tw/"
+           target="_blank"
+           rel="noopener noreferrer">
+            食尚玩家 ↗
+        </a>
+
+    </section>
+
+</main>
+
+<!-- ===== 頁尾 ===== -->
+<footer>
+
+    <p>台南美食探索 | TAINAN FOOD GUIDE</p>
+
+    <p>探索府城美食，發現台南好味道</p>
+
+</footer>
+
+</body>
+</html>
